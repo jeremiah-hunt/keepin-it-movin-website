@@ -1,0 +1,46 @@
+/* Watch & Learn, extending the existing Keepin’ It Movin’ palette. */
+@media (min-width: 901px) and (max-width: 1220px) {
+  #primaryNavigation .nav-link { padding-inline: .48rem; font-size: .68rem; }
+  #primaryNavigation .header-social { gap: .35rem; margin-left: .15rem; }
+  #primaryNavigation .header-social a { width: 26px; height: 26px; }
+}
+.learn-page { background: var(--cream); min-height: 100vh; color: var(--dark); }
+.learn-hero { display:grid; grid-template-columns: 1.03fr .97fr; min-height: 680px; background: #291d17; color: var(--cream); padding-top: var(--header-h); }
+.learn-hero-inner { padding: clamp(3rem,7vw,7rem); align-self: center; }
+.learn-kicker { font-family:'Jost',sans-serif; font-size:.73rem; letter-spacing:.19em; text-transform:uppercase; font-weight:600; margin:0 0 1.2rem; color:var(--brown); }
+.learn-hero .learn-kicker { color:var(--amber); }
+.learn-hero h1, .learn-section h2, .learn-resources h2, .learn-promo h2 { font: 500 clamp(3rem,6vw,6.7rem)/.95 'Cormorant Garamond',Georgia,serif; letter-spacing:-.03em; margin:0 0 1.3rem; }
+.learn-hero-sub { font-size:.78rem; letter-spacing:.09em; text-transform:uppercase; color:var(--amber); line-height:1.6; margin-bottom:1.3rem; }
+.learn-intro, .learn-resources>p:not(.learn-kicker), .learn-promo>p:not(.learn-kicker) { font-size:1rem; line-height:1.75; max-width:640px; }
+.learn-intro { color: #e2d5c5; margin-bottom:2rem; }
+.learn-hero-image { min-height: 350px; overflow:hidden; position:relative; }
+.learn-hero-image img { width:100%; height:100%; position:absolute; object-fit:cover; object-position:center; display:block; }
+.learn-button, .learn-outline { display:inline-flex; gap:1em; align-items:center; justify-content:center; border-radius:999px; padding:.9rem 1.4rem; font:600 .76rem/1.4 'Jost',sans-serif; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; background:var(--brown); color:var(--cream); border:1px solid var(--brown); }
+.learn-hero .learn-button { background:var(--amber); border-color:var(--amber); color:#1e1510; }
+.learn-button:hover, .learn-outline:hover { filter:brightness(1.12); }
+.learn-button:focus-visible,.learn-outline:focus-visible { outline:2px solid var(--ocean); outline-offset:4px; }
+.learn-section { padding:clamp(3rem,6vw,7rem) clamp(1.25rem,6vw,7rem); max-width:1440px; margin:auto; }
+.learn-section h2 { font-size:clamp(2.7rem,5vw,4.8rem); margin-bottom:2rem; }
+.learn-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
+.learn-card { display:flex; flex-direction:column; border:1px solid #d7c7b3; background:#f8f2e9; min-width:0; }
+.learn-card-photo { aspect-ratio: 5/3; overflow:hidden; background:#352a23; }
+.learn-card-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.learn-card-content { padding:1.5rem; display:flex; flex-direction:column; flex:1; }
+.learn-index { color:var(--brown); text-transform:uppercase; font:500 .7rem 'Jost',sans-serif; letter-spacing:.13em; }
+.learn-card h3 { font:600 2.2rem/1.02 'Cormorant Garamond',Georgia,serif; margin:.65rem 0 1rem; }
+.learn-card p { font-size:.93rem; line-height:1.65; margin-bottom:1.4rem; }
+.learn-status { color:var(--brown); font-size:.72rem; padding-top:.9rem; border-top:1px solid #d7c7b3; margin-top:auto; }
+.learn-resources,.learn-promo { background:var(--warm); color:var(--dark); padding:clamp(3.5rem,7vw,6.5rem) 1.25rem; text-align:center; }
+.learn-resources h2,.learn-promo h2 { font-size:clamp(3rem,5vw,5rem); }
+.learn-resources>p,.learn-promo>p { margin:0 auto 1.6rem; }
+.learn-resource-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; }
+.learn-outline { background:transparent;color:var(--brown); }
+.learn-resources .learn-small { font-size:.78rem!important; color:var(--brown); margin:1.1rem auto 0; }
+.learn-event-empty { padding:1.4rem 0; text-align:center; }
+@media (max-width: 850px) {
+  .learn-hero { display:flex; flex-direction:column; min-height:auto; }
+  .learn-hero-inner { padding:3.5rem 1.6rem; }
+  .learn-hero-image { min-height:310px; }
+  .learn-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 550px) { .learn-grid { grid-template-columns:1fr; } .learn-hero-image { min-height:280px; } }

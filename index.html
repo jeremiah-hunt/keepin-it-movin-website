@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>J. HomePage</title>
+  <title>Keepin’ It Movin’ | Jeremiah Hunt</title>
   <link rel="stylesheet" href="style.min.css">
+  <link rel="stylesheet" href="learn.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -24,7 +25,7 @@
      UZAZI INTRO OVERLAY — bunu <body> etiketinden hemen sonra,
      sayfanızın en başına ekleyin
      ══════════════════════════════════════════════════════════════ -->
-  <div class="uzazi-intro-overlay" id="uzaziIntroOverlay">
+  <div class="uzazi-intro-overlay available" id="uzaziIntroOverlay">
     <div class="uzazi-intro-card" role="dialog" aria-modal="true" aria-labelledby="uzaziIntroTitle">
       <button class="uzazi-intro-close" id="uzaziIntroClose" aria-label="Close">×</button>
 
@@ -35,33 +36,12 @@
       </div>
 
       <h2 class="uzazi-intro-title" id="uzaziIntroTitle">UZAZI</h2>
-      <p class="uzazi-intro-release">Available September 5</p>
-
-      <div class="uzazi-intro-countdown" id="uzaziCountdown">
-        <div class="uzazi-countdown-unit">
-          <span class="uzazi-countdown-num" id="cdDays">00</span>
-          <span class="uzazi-countdown-label">Days</span>
-        </div>
-        <div class="uzazi-countdown-unit">
-          <span class="uzazi-countdown-num" id="cdHours">00</span>
-          <span class="uzazi-countdown-label">Hrs</span>
-        </div>
-        <div class="uzazi-countdown-unit">
-          <span class="uzazi-countdown-num" id="cdMinutes">00</span>
-          <span class="uzazi-countdown-label">Min</span>
-        </div>
-        <div class="uzazi-countdown-unit">
-          <span class="uzazi-countdown-num" id="cdSeconds">00</span>
-          <span class="uzazi-countdown-label">Sec</span>
-        </div>
-      </div>
-
+      <p class="uzazi-intro-release">Released September 5, 2026</p>
       <p class="uzazi-intro-available">Available Now</p>
 
       <div class="uzazi-intro-actions">
         <a class="uzazi-intro-btn secondary" href="jeremiah.html#album-section">Explore Uzazi</a>
-        <a class="uzazi-intro-btn primary" href="collection.html#collection-section"
-          id="uzaziIntroPreorder">Pre-order</a>
+        <a class="uzazi-intro-btn primary" href="https://distrokid.com/hyperfollow/jeremiahhunt/uzazi-2" target="_blank" rel="noopener noreferrer">Listen Now</a>
       </div>
     </div>
   </div>
@@ -95,6 +75,7 @@
         </div>
         <a href="events.html" class="nav-link">Events</a>
         <a href="offstage.html" class="nav-link">Off Stage</a>
+        <a href="learn.html" class="nav-link">Watch &amp; Learn</a>
         <a href="collection.html" class="nav-link">Collection</a>
         <a href="work-with-me.html" class="nav-link">Work With Me</a>
 
@@ -103,7 +84,7 @@
             aria-label="Instagram">
             <i class="fa-brands fa-instagram"></i>
           </a>
-          <a href="https://www.facebook.com/jhuntbassist" target="_blank" rel="noopener noreferrer"
+          <a href="https://www.facebook.com/jeremiah.hunt.9066/" target="_blank" rel="noopener noreferrer"
             aria-label="Facebook">
             <i class="fa-brands fa-facebook-f"></i>
           </a>
@@ -111,7 +92,7 @@
             aria-label="YouTube">
             <i class="fa-brands fa-youtube"></i>
           </a>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jhunt@jeremiahhunt.com" aria-label="Email">
+          <a href="mailto:jhunt@keepinitmovin.com" aria-label="Email">
             <i class="fa-solid fa-envelope"></i>
           </a>
         </div>
@@ -258,12 +239,13 @@
     <div class="homepage-uzazi-inner">
       <span class="homepage-uzazi-label">New Music</span>
       <h2 class="homepage-uzazi-title">UZAZI</h2>
-      <p class="homepage-uzazi-sub">Coming September 5</p>
+      <p class="homepage-uzazi-sub">Out Now</p>
 
       <div class="homepage-uzazi-cover">
         <img src="photos/uzazicover.webp" alt="Uzazi album cover" />
       </div>
       <div class="homepage-uzazi-links">
+        <a class="homepage-uzazi-cta" href="https://distrokid.com/hyperfollow/jeremiahhunt/uzazi-2" target="_blank" rel="noopener noreferrer"><span>Listen Now</span><span>→</span></a>
         <a class="homepage-uzazi-cta" href="jeremiah.html#album-section">
           <span>Explore Uzazi</span>
           <span>→</span>
@@ -336,6 +318,13 @@
 
 
 
+
+  <section class="learn-promo" aria-labelledby="learn-promo-title">
+    <p class="learn-kicker">Keepin’ It Movin’ presents</p>
+    <h2 id="learn-promo-title">Watch &amp; Learn</h2>
+    <p>Explore music through live looping, transcriptions, and the artists whose ideas continue to shape the way we hear.</p>
+    <a class="learn-button" href="learn.html">Discover the series <span aria-hidden="true">→</span></a>
+  </section>
 
   <section class="homepage-events-section">
     <div class="homepage-events-header">
@@ -473,6 +462,7 @@
           <a href="collection.html">Collection</a>
           <a href="events.html">Events</a>
           <a href="offstage.html">Off Stage</a>
+          <a href="learn.html">Watch &amp; Learn</a>
 
         </nav>
 
@@ -481,7 +471,7 @@
             aria-label="Instagram">
             <i class="fa-brands fa-instagram"></i>
           </a>
-          <a href="https://www.facebook.com/jhuntbassist" target="_blank" rel="noopener noreferrer"
+          <a href="https://www.facebook.com/jeremiah.hunt.9066/" target="_blank" rel="noopener noreferrer"
             aria-label="Facebook">
             <i class="fa-brands fa-facebook-f"></i>
           </a>
@@ -489,7 +479,7 @@
             aria-label="YouTube">
             <i class="fa-brands fa-youtube"></i>
           </a>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jhunt@jeremiahhunt.com" aria-label="Email">
+          <a href="mailto:jhunt@keepinitmovin.com" aria-label="Email">
             <i class="fa-solid fa-envelope"></i>
           </a>
         </div>
@@ -519,115 +509,23 @@
 
       if (!isHomepage) return;
 
-      /* ── AYARLAR ──
-         Yayın tarihini buradan değiştirin. Yıl/ay/gün/saat kendi saat
-         diliminize göre ayarlanabilir; şu an yerel saat kullanılıyor. */
-      const RELEASE_DATE = new Date('2026-09-05T00:00:00');
-
       const overlay = document.getElementById('uzaziIntroOverlay');
       const closeBtn = document.getElementById('uzaziIntroClose');
-      const replayBtn = document.getElementById('replayBtn');
-
-      const els = {
-        days: document.getElementById('cdDays'),
-        hours: document.getElementById('cdHours'),
-        minutes: document.getElementById('cdMinutes'),
-        seconds: document.getElementById('cdSeconds')
-      };
-
-      let countdownTimer = null;
-
-      function pad(n) {
-        return String(n).padStart(2, '0');
-      }
-
-      function updateCountdown() {
-        const now = new Date();
-        const diff = RELEASE_DATE - now;
-
-        /* KRİTİK: tarih geçtiyse (diff <= 0) sayaç negatife dönüp
-           "0 0 0 0" ya da tuhaf sayılar göstermeye devam etmesin —
-           interval'i durdurup overlay'i "available" durumuna al. */
-        if (diff <= 0) {
-          overlay.classList.add('available');
-          if (countdownTimer) {
-            clearInterval(countdownTimer);
-            countdownTimer = null;
-          }
-          return;
-        }
-
-        const totalSeconds = Math.floor(diff / 1000);
-        const days = Math.floor(totalSeconds / 86400);
-        const hours = Math.floor((totalSeconds % 86400) / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-
-        els.days.textContent = pad(days);
-        els.hours.textContent = pad(hours);
-        els.minutes.textContent = pad(minutes);
-        els.seconds.textContent = pad(seconds);
-      }
-
-      function openOverlay() {
-        overlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-
-        // Reflow sonrası fade/scale-in animasyonunu tetikle
-        requestAnimationFrame(() => {
-          overlay.classList.add('show');
-        });
-
-        updateCountdown();
-        if (RELEASE_DATE - new Date() > 0) {
-          countdownTimer = setInterval(updateCountdown, 1000);
-        }
-      }
-
       function closeOverlay() {
         overlay.classList.remove('show');
         document.body.style.overflow = '';
-
-        if (countdownTimer) {
-          clearInterval(countdownTimer);
-          countdownTimer = null;
-        }
-
-        // Kapanış animasyonu bitene kadar display:flex'i koru, sonra kaldır
-        setTimeout(() => {
-          overlay.classList.remove('active');
-        }, 450);
+        sessionStorage.setItem('uzaziIntroSeen', 'yes');
+        setTimeout(() => overlay.classList.remove('active'), 450);
       }
-
       closeBtn.addEventListener('click', closeOverlay);
-
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closeOverlay();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && overlay.classList.contains('active')) {
-          closeOverlay();
-        }
-      });
-
-      // "Pre-order" / "Explore Uzazi" butonlarına tıklayınca overlay kapansın
-      document.querySelectorAll('.uzazi-intro-btn').forEach(btn => {
-        btn.addEventListener('click', closeOverlay);
-      });
-
-      /* ── HER ANASAYFA YÜKLEMESİNDE GÖSTER ──
-         Artık localStorage/sessionStorage ile hatırlama yok — kullanıcı
-         anasayfayı her yenilediğinde veya her girişinde overlay tekrar
-         açılır, cihaz/tarayıcı fark etmeksizin. */
-      openOverlay();
-
-      // Demo: "tekrar göster" butonu (gerçek sitenizde bu butona gerek yok)
-      if (replayBtn) {
-        replayBtn.addEventListener('click', () => {
-          overlay.classList.remove('available');
-          openOverlay();
-        });
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeOverlay(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeOverlay(); });
+      overlay.querySelectorAll('.uzazi-intro-btn').forEach(btn => btn.addEventListener('click', closeOverlay));
+      // Show the release announcement once per browser session, rather than on every return.
+      if (!sessionStorage.getItem('uzaziIntroSeen')) {
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => overlay.classList.add('show'));
       }
     })();
   </script>
@@ -822,7 +720,7 @@
 
       if (visibleCount === 0) {
         const eventsSection = document.querySelector('.homepage-events-section');
-        if (eventsSection) eventsSection.style.display = 'none';
+        if (eventsSection) { const list = eventsSection.querySelector('.homepage-events-list'); if (list) list.innerHTML = '<p class="learn-event-empty">Visit the events calendar for the latest dates.</p>'; }
       }
     })();
 
