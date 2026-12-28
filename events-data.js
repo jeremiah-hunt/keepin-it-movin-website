@@ -416,6 +416,17 @@ window.KIM_EVENTS = [
     "rangeLabel": "Mar 15–19"
   },
   {
+    "date": "2027-03-26",
+    "type": "sideman",
+    "title": "Winter’s Jazz Club — Jeremy Kahn with special guest Dee Alexander",
+    "venue": "Chicago, IL",
+    "url": "https://www.wintersjazzclub.com/shows",
+    "img": "photos/Jeremy-Kahn.webp",
+    "displayVenue": "Winter’s Jazz Club",
+    "artist": "Jeremy Kahn with special guest Dee Alexander",
+    "time": "7:30 PM"
+  },
+  {
     "date": "2027-04-30",
     "type": "sideman",
     "title": "Andy’s Jazz Club — Charles Heath Quartet",
