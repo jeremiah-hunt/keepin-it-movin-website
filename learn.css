@@ -44,3 +44,12 @@
   .learn-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 550px) { .learn-grid { grid-template-columns:1fr; } .learn-hero-image { min-height:280px; } }
+
+/* Keep the original portraits' faces within responsive image frames. */
+.learn-hero-image img { object-position: 65% 9%; }
+/* Taller image panels; use the exact source photos with more of each instrument visible. */
+.learn-card-photo { aspect-ratio:4/3; position:relative; background:#342821; }
+.learn-card:nth-child(1) .learn-card-photo img, .learn-card:nth-child(3) .learn-card-photo img { position:absolute; width:auto; max-width:none; left:50%; transform:translateX(-50%); object-fit:contain; }
+.learn-card:nth-child(3) .learn-card-photo img { height:132%; top:-28%; }
+.learn-card:nth-child(1) .learn-card-photo img { height:118%; top:-14%; }
+.learn-card:nth-child(2) .learn-card-photo img { object-fit:contain; }

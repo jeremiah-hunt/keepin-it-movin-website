@@ -17,6 +17,20 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.min.css" />
   <link rel="icon" type="image/svg+xml" href="photos/K-Symbol-Transparent.svg">
+<style>
+.collection-portrait-banner { background:#32231b; }
+.collection-portrait-banner .page-banner-img { left:50%; width:50%; object-position:center 24%; }
+.collection-portrait-banner .page-banner-overlay { background:linear-gradient(to right, #32231b 0%, #32231b 47%, rgba(50,35,27,.12) 54%, transparent 64%); }
+.collection-portrait-banner .page-banner-content { right:50%; padding-inline:clamp(1.5rem,4vw,5rem); }
+.collection-portrait-banner .page-banner-title { font-size:clamp(2.8rem,5.6vw,6rem); }
+@media(max-width:760px) {
+ .collection-portrait-banner { min-height:640px; height:85vh; }
+ .collection-portrait-banner .page-banner-img { left:0; width:100%; height:65%; object-position:center 21%; }
+ .collection-portrait-banner .page-banner-overlay { background:linear-gradient(to bottom, transparent 0%, transparent 48%, #32231b 65%, #32231b 100%); }
+ .collection-portrait-banner .page-banner-content { inset:62% 0 0; padding:1rem; gap:.65rem; }
+ .collection-portrait-banner .page-banner-title { font-size:clamp(2.4rem,8vw,3.8rem); }
+}
+</style>
 </head>
 
 <body>
@@ -48,10 +62,10 @@
           </div>
         </div>
         <a href="events.html" class="nav-link">Events</a>
-        <a href="offstage.html" class="nav-link">Off Stage</a>
         <a href="learn.html" class="nav-link">Watch &amp; Learn</a>
         <a href="collection.html" class="nav-link">Collection</a>
         <a href="work-with-me.html" class="nav-link">Work With Me</a>
+        <a href="offstage.html" class="nav-link">Off Stage</a>
 
         <div class="header-social">
           <a href="https://www.instagram.com/_b_loops/" target="_blank" rel="noopener noreferrer"
@@ -74,8 +88,8 @@
 
     </div>
   </header>
-  <section class="page-banner">
-    <img class="page-banner-img" src="photos/jeremiah-2.webp" alt="collection banner" />
+  <section class="page-banner collection-portrait-banner">
+    <img class="page-banner-img" src="photos/collection-portrait.webp" alt="Jeremiah Hunt in white against an amber background" />
     <div class="page-banner-overlay"></div>
     <div class="page-banner-content">
       <span class="page-banner-label">THE COLLECTION</span>
