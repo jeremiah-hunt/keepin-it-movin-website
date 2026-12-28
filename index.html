@@ -337,43 +337,7 @@
       </div>
     </div>
 
-    <div class="homepage-events-list">
-      <a class="homepage-event-row" href="events.html?date=2026-09-02#calendar-section">
-        <span class="homepage-event-date">Sep 2</span>
-        <span class="homepage-event-info"><span class="homepage-event-venue">Andy's Jazz Club</span> — <span
-            class="homepage-event-detail">Charles Heath Quartet</span></span>
-        <span class="homepage-event-arrow">→</span>
-      </a>
-
-      <a class="homepage-event-row" href="events.html?date=2026-09-06#calendar-section">
-        <span class="homepage-event-date">Sep 6</span>
-        <span class="homepage-event-info"><span class="homepage-event-venue">Millennium Park: Von Freeman Stage</span> —
-          <span class="homepage-event-detail">Chicago Jazz Festival: Jeremiah Hunt</span></span>
-        <span class="homepage-event-arrow">→</span>
-      </a>
-
-      <a class="homepage-event-row" href="events.html?date=2026-09-09#calendar-section">
-        <span class="homepage-event-date">Sep 9</span>
-        <span class="homepage-event-info"><span class="homepage-event-venue">Andy's Jazz Club</span> — <span
-            class="homepage-event-detail">Charles Heath Quartet</span></span>
-        <span class="homepage-event-arrow">→</span>
-      </a>
-
-      <a class="homepage-event-row" href="events.html?date=2026-09-10#calendar-section">
-        <span class="homepage-event-date">Sep 10</span>
-        <span class="homepage-event-info"><span class="homepage-event-venue">Winter's Jazz Club</span> — <span
-            class="homepage-event-detail">Paul Marinaro Quartet</span></span>
-        <span class="homepage-event-arrow">→</span>
-      </a>
-
-      
-      <a class="homepage-event-row" href="events.html?date=2026-09-12#calendar-section">
-        <span class="homepage-event-date">Sep 12</span>
-        <span class="homepage-event-info"><span class="homepage-event-venue">Winter's Jazz Club</span> — Chicago <span
-            class="homepage-event-detail"> Soul Jazz Collective with Boyce Hudson</span></span>
-        <span class="homepage-event-arrow">→</span>
-      </a>
-    </div>
+    <div class="homepage-events-list" aria-live="polite"></div>
 
     <div class="homepage-events-cta-wrap">
       <a class="homepage-events-cta" href="events.html">
@@ -529,6 +493,7 @@
       }
     })();
   </script>
+  <script src="events-data.js"></script>
   <script>
     // Header scroll state
     const header = document.getElementById('site-header');
@@ -697,33 +662,45 @@
 
 
     // ── HIDE PAST EVENTS ──
-    // Her satırın href'indeki ?date=YYYY-MM-DD değeri ziyaretçinin yerel
-    // tarihinden önceyse o satırı kaldırır. Hiç güncel etkinlik kalmazsa
-    // tüm "Upcoming Events" bölümünü gizler.
+    // Populate the next five performances from the shared public schedule.
     (function () {
+      const list = document.querySelector('.homepage-events-list');
+      if (!list) return;
       const t = new Date();
-      const todayStr = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
-
-      const eventRows = document.querySelectorAll('.homepage-event-row');
-      let visibleCount = 0;
-
-      eventRows.forEach(row => {
-        const match = row.getAttribute('href').match(/date=(\d{4}-\d{2}-\d{2})/);
-        const eventDate = match ? match[1] : null;
-
-        if (eventDate && eventDate < todayStr) {
-          row.remove();
-        } else {
-          visibleCount++;
+      const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+      const seen = new Set();
+      const forthcoming = (window.KIM_EVENTS || []).filter(event => event.date >= today)
+        .sort((a,b) => a.date.localeCompare(b.date))
+        .filter(event => {
+          if (!event.group) return true;
+          if (seen.has(event.group)) return false;
+          seen.add(event.group);
+          return true;
+        }).slice(0, 5);
+      const make = (tag, cls, value) => {
+        const node = document.createElement(tag);
+        node.className = cls;
+        node.textContent = value;
+        return node;
+      };
+      forthcoming.forEach(event => {
+        const [y,m,d] = event.date.split('-').map(Number);
+        const displayDate = event.rangeLabel || new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric'}).format(new Date(y,m-1,d));
+        const parts = event.title.split(/ [—–-] /);
+        const row = make('a','homepage-event-row','');
+        row.href = 'events.html?date=' + event.date + '#calendar-section';
+        row.append(make('span','homepage-event-date',displayDate));
+        const info = make('span','homepage-event-info','');
+        info.append(make('span','homepage-event-venue',event.displayVenue || parts[0]));
+        if(event.artist || parts.length > 1) {
+          info.append(document.createTextNode(' — '));
+          info.append(make('span','homepage-event-detail',event.artist || parts.slice(1).join(' — ')));
         }
+        row.append(info, make('span','homepage-event-arrow','→'));
+        list.append(row);
       });
-
-      if (visibleCount === 0) {
-        const eventsSection = document.querySelector('.homepage-events-section');
-        if (eventsSection) { const list = eventsSection.querySelector('.homepage-events-list'); if (list) list.innerHTML = '<p class="learn-event-empty">Visit the events calendar for the latest dates.</p>'; }
-      }
+      if (!forthcoming.length) list.append(make('p','learn-event-empty','Visit the events calendar for the latest dates.'));
     })();
-
 
     window.formspree =
       window.formspree ||
