@@ -225,12 +225,6 @@
 
             </div>
 
-            <div class="gift-badge" id="giftBadge">
-              <span class="star">✦</span>
-              <span class="label">Free gift</span>
-              <span id="giftText">Complimentary Jeremiah Review button included.</span>
-            </div>
-
             <p class="ship-hint" id="uzaziShipHint">US shipping available · International quotes on request.</p>
 
             <div class="actions">
@@ -273,11 +267,6 @@
           <h3>Jeremiah 33</h3>
           <p>Jeremiah Hunt’s debut album, 33, available on physical CD. A foundational piece of his musical journey and
             creative work</p>
-          <div class="gift-badge show">
-            <span class="star">✦</span>
-            <span class="label">Free gift</span>
-            <span>Complimentary Jeremiah Review button included.</span>
-          </div>
           <p class="ship-hint" data-ship-hint data-us-rate="$5">$5 US shipping.</p>
           <div class="buy">
             <div class="price">$10</div><button class="col-btn" data-product="jeremiah_33">Buy
@@ -340,9 +329,9 @@
 
       <section class="tjr-extras" aria-labelledby="tjr-extras-title">
         <h2 id="tjr-extras-title">The Jeremiah Review</h2>
-        <p>A couple of keepsakes from the collection.</p>
+        <p>Every purchase includes a complimentary Jeremiah Review button and/or magnet. For ElasticStage orders, contact us with your order confirmation to arrange your gift.</p>
         <div class="tjr-extra-grid">
-          <figure><img src="photos/TJR_Button.webp" alt="The Jeremiah Review button"><figcaption><strong>The Jeremiah Review Button</strong><br>Complimentary with CD purchases.</figcaption></figure>
+          <figure><img src="photos/TJR_Button.webp" alt="The Jeremiah Review button"><figcaption><strong>The Jeremiah Review Button</strong></figcaption></figure>
           <figure><img src="photos/TJR_Magnet.webp" alt="The Jeremiah Review magnet"><figcaption><strong>The Jeremiah Review Magnet</strong></figcaption></figure>
         </div>
       </section>
@@ -593,11 +582,6 @@
 
 
     /* ── UZAZI PURCHASE OPTIONS / GIFT / SHIPPING ── */
-    const giftTexts = {
-      cd: 'Complimentary Jeremiah Review button included.'
-    };
-    const giftBadge = document.getElementById('giftBadge');
-    const giftText = document.getElementById('giftText');
     const buyNowBtn = document.getElementById('buyNow');
     const uzaziShipHint = document.getElementById('uzaziShipHint');
 
@@ -630,13 +614,6 @@
     function updateUzaziOptionUI() {
       const choice = document.querySelector('input[name="uzazi_option"]:checked').value;
 
-      // Free gift — şimdilik sadece CD'de
-      if (choice === 'cd') {
-        giftText.textContent = giftTexts.cd;
-        giftBadge.classList.add('show');
-      } else {
-        giftBadge.classList.remove('show');
-      }
 
       // ElasticStage Vinyl kendi checkout'unda kargolanıyor, diğerleri
       // global "Ship to" seçimini takip ediyor
